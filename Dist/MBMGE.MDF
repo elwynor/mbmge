@@ -1,8 +1,10 @@
-; ELWGE.MDF
+; MBMGE.MDF
 
 Module Name: Galactic Empire
 
 Developer: Elwynor Technologies
+
+Original Developer: M.B. Murdock & Associates
 
 
 Requires:
@@ -10,10 +12,10 @@ Replaces:
 
 Install:
 
-Online user manual:ELWGE.DOC
+Online user manual:MBMGE.DOC
 
-DLLs:ELWGE
-MSGs:ELWGEHLP ELWGE ELWGESHP
+DLLs:MBMGE
+MSGs:MBMGEHLP MBMGE MBMGESHP
 
 
 Btrieve page size:    2048

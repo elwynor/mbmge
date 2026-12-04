@@ -1,4 +1,4 @@
-/*  Message-number definitions derived from "ELWGE.MSG"  */
+/*  Message-number definitions derived from "MBMGE.MSG"  */
 
 #define PLAYKEY     1
 #define SYSKEY      2

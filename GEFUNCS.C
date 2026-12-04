@@ -8,6 +8,7 @@
  *   Worldgroup 3.2 Conversion v3.3        R. Hadsall     04/03/2021         *
  *   Major BBS v10  Conversion v3.4        R. Hadsall     12/05/2025         *
  *   License change                        R. Hadsall     10/06/2026         *
+ *   Rename back to "MBM" ISV tag (MBMGE)  R. Hadsall     12/03/2026         *
  *                                                                           *
  * Copyright (C) 2006-2026 Rick Hadsall.  All Rights Reserved.               *
  *                                                                           *
@@ -28,6 +29,10 @@
 
 #include "gemain.h"
 
+#ifdef GCDOSP                 /* Worldgroup 2 DOS                        */
+#define ncdatel ncdate        /* its SDK has no four-digit-year version  */
+#endif
+
 #define GEFUNCS 1
 
 /**************************************************************************
@@ -37,7 +42,7 @@ VOID FUNC lookupshp(VOID)
 {
     SHORT noships, shpno;
 
-    // get the user record from elwgeusr.dat
+    // get the user record from mbmgeusr.dat
     if (!(geudb(GELOOKUP, usaptr->userid, waruptr))) {
         // Not found.... Better make up something
         initusr(usaptr->userid); // create his account
@@ -72,7 +77,7 @@ VOID FUNC lookupshp(VOID)
             return;
         } else {
             /* somehow lost the ship... make one anyway */
-            geshocst(0, spr("ELWGE:DBG:Ship Load Err %s", usaptr->userid));
+            geshocst(0, spr("MBMGE:DBG:Ship Load Err %s", usaptr->userid));
             initshp(usaptr->userid, 0); /* give the dude a light freighter */
             gepdb(GEADD, tmpshp.userid, tmpshp.shipno, &tmpshp);
             memcpy(warsptr, &tmpshp,
@@ -2055,25 +2060,21 @@ VOID FUNC logthis(CHAR *str)
 {
     FILE *hdl;
     SHORT idate, itime;
-    CHAR *c_date, *c_time;
+    CHAR c_date[11], c_time[9];
 
     if (!logflag)
         return;
 
-    hdl = fopen("elwgeout.log", "at+");
+    hdl = fopen("mbmgeout.log", "at+");
 
     if (hdl != (FILE *)0) {
         idate = today();
         itime = now();
-        c_date = (CHAR *)alczer(11);
-        c_time = (CHAR *)alczer(9);
         stlcpy(c_date, ncdatel(idate), 11); // ncdate1 is mm/dd/yyyy - RH 4/3/2021
         stlcpy(c_time, nctime(itime), 9);
 
         fprintf(hdl, "[%s %s] %s\r", c_date, c_time, str);
         fclose(hdl);
-        if (c_date) free(c_date);
-        if (c_time) free(c_time); 
     }
 
     return;
@@ -2084,7 +2085,7 @@ WARUSR * FUNC warusroff(INT usrn)
     if (usrn >= 0 && usrn < nships)
         return ((WARUSR *)ptrblok(warusr, (USHORT)usrn)); // RH 4/6/2021 - memory change, plus usrn is really a short in 32-bit, so this should work fine.
     else {
-        geshocst(0, spr("ELWGE:WARUSROFF:bad usrn [%d]", usrn));
+        geshocst(0, spr("MBMGE:WARUSROFF:bad usrn [%d]", usrn));
         return ((WARUSR *)((LONG)0));
     }
 }
@@ -2094,7 +2095,7 @@ WARSHP * FUNC warshpoff(INT usrn)
     if (usrn >= 0 && usrn < nships)
         return ((WARSHP *)ptrblok(warshp, (USHORT)usrn)); // RH 4/6/2021 - memory change
     else {
-        geshocst(0, "ELWGE:BAD WARSHPOFF CALL");
+        geshocst(0, "MBMGE:BAD WARSHPOFF CALL");
         logthis(spr("WARSHPOFF:bad usrn [%d]", usrn));
         return ((WARSHP *)((LONG)0));
     }

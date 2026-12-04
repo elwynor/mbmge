@@ -1,6 +1,6 @@
-; Filename: ELWGE_LIB.DEF
-LIBRARY ELWGE.DLL
+; Filename: MBMGE_LIB.DEF
+LIBRARY MBMGE.DLL
 ; *** Visual Studio 2022 EXPORT ALIASES ONLY ***
-; Galactic Empire - Copyright (c) 2026 Elwynor Technologies
+; Galactic Empire by M.B. Murdock & Associates - Copyright (c) 2006-2026 Elwynor Technologies
 EXPORTS
-    init__elwge=_init__elwge	@1
+    init__mbmge=_init__mbmge	@1

@@ -1,4 +1,4 @@
-/*  Message-number definitions derived from "ELWGEHLP.MSG"  */
+/*  Message-number definitions derived from "MBMGEHLP.MSG"  */
 
 #define HLPINDEX    1
 #define HLPSTART    2

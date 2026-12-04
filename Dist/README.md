@@ -7,7 +7,8 @@
                                                        /_/
                                                                           
                                version 3.4
-                Copyright (c) 2021-2026 Elwynor Technologies
+            By: M.B. Murdock & Associates (MBM)
+                Copyright (c) 2006-2026 Elwynor Technologies
 </pre>
 
  
@@ -424,7 +425,7 @@
 ## CONFIGURATION
  
  Galactic Empire has three MSG files, with the bulk of the SysOp configuration
- taking place in the main file, ELWGE.MSG. There you can input your game 
+ taking place in the main file, MBMGE.MSG. There you can input your game 
  activation code, set the key required to play, and customize a significant
  amount of game telemetry. These customizations range beyond text blocks; they
  allow you to define weights of transported goods, costs of items and upgrades,
@@ -441,6 +442,25 @@
  Simply unzip the archive to your BBS server directory, add Galactic Empire
  to your menu, configure the MSG file to your liking, and start the BBS!
  It's that easy! 
+ 
+ If you run the original M.B. Murdock release (MBMGEMP, version 3.2e): its
+ data files have the same names as the ones here, but a different record
+ layout that this version cannot read. Back them up, and unzip this archive
+ only after moving them out of your BBS directory.
+
+ Upgrading from ELWGE (this module's earlier name):
+ 1. Shut the BBS down.
+ 2. If you changed any settings in ELWGE.MSG, ELWGEHLP.MSG or ELWGESHP.MSG,
+    make the same changes in the MBMGE files. Keep the new file names in the
+    GEUSER, GESHIP, GEMAIL, GEPLNT and GESHIPCL options.
+ 3. To keep your game, rename your data files, replacing the ones that came in
+    the ZIP file:
+      ELWGEUSR.DAT to MBMGEUSR.DAT     ELWGESHP.DAT to MBMGESHP.DAT
+      ELWGEPLT.DAT to MBMGEPLT.DAT     ELWGEMAL.DAT to MBMGEMAL.DAT
+      ELWGETEA.DAT to MBMGETEA.DAT
+    If you changed ELWGEMNU.TXT, rename it to MBMGEMNU.TXT as well.
+ 4. Remove ELWGE.DLL, ELWGE.MDF, ELWGE.DOC, the ELWGE*.MSG and ELWGE*.MCV
+    files and the ELWGE*.VIR files, then start the BBS.
  
 ## MODULE HISTORY
  
@@ -461,6 +481,9 @@
  It was first released to the public in 2021, 28 years after its last release,
  supporting Worldgroup 3.2. This version adds support for The Major BBS V10,
  and was released in 2025. 
+ 
+ In December 2026 the module returned to the M.B. Murdock & Associates "MBM"
+ tag as MBMGE, and a Worldgroup 2 DOS build was added.
  
  
 ## LICENSE
@@ -488,13 +511,19 @@
 
  This is a Worldgroup 3.2 / Major BBS v10 module. It's compiled using Borland
  C/C++ 5.0 for Worldgroup 3.2. If you have a working Worldgroup 3.2 development
- kit, a simple "make -f ELWGE" should do it! For Major BBS v10, import this
- project folder in the isv/ subtree of Visual Studio 2022, right click the
+ kit, a simple "make -f MBMGE" should do it! For Major BBS v10, import this
+ project folder in the isv/ subtree of Visual Studio 2026, right click the
  project name and choose build! When ready to build for "release", ensure you
  are building for release.
+ This module also supports cross-compilation to the DOS-based Worldgroup 2
+ platform using Borland C/C++ 4.52 for DOS. Use the mkv2p.bat file in the
+ dev kit to do this: mkv2p MBMGE.
 
 ## PACKING UP
 
  The DIST folder includes all of the items that should be packaged up in a 
- ELWGE.ZIP. When unzipped in a Worldgroup 3.2 or Major BBS V10 installation 
+ MBMGE-V10.ZIP, MBMGE-WG32.ZIP or MBMGE-WG2.ZIP. When unzipped in a
+ Worldgroup or Major BBS V10 installation 
  folder, it "installs" the module.
+
+ The GALV3.DLL should not be included unless you're packaging for WG2 DOS.

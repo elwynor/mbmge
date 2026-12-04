@@ -8,6 +8,7 @@
  *   Worldgroup 3.2 Conversion v3.3        R. Hadsall     04/03/2021         *
  *   Major BBS v10  Conversion v3.4        R. Hadsall     12/05/2025         *
  *   License change                        R. Hadsall     10/06/2026         *
+ *   Rename back to "MBM" ISV tag (MBMGE)  R. Hadsall     12/03/2026         *
  *                                                                           *
  * Copyright (C) 2006-2026 Rick Hadsall.  All Rights Reserved.               *
  *                                                                           *
@@ -83,7 +84,7 @@ VOID FUNC cyb_init(WARSHP *ptr, INT usrn, SHORT class)
 
             /* SANITY CHECK */
             if (shipclass[ptr->shpclass].max_type != CLASSTYPE_CYBORG) {
-                geshocst(0, spr("ELWGE:ERR:NOTCYBCLS %d", ptr->shpclass));
+                geshocst(0, spr("MBMGE:ERR:NOTCYBCLS %d", ptr->shpclass));
             }
         } else {
             /* make me a Cybertron or a Cyberquad */
@@ -127,7 +128,7 @@ VOID FUNC cyb_init(WARSHP *ptr, INT usrn, SHORT class)
         }
     } else {
         /* DEBUG */
-        geshocst(0, spr("ELWGE:ERR:NO FIND %s user", cybname));
+        geshocst(0, spr("MBMGE:ERR:NO FIND %s user", cybname));
     }
 }
 
@@ -220,7 +221,7 @@ VOID FUNC cyb_lives(WARSHP *ptr,INT usrn)
     ptr->energy = 50000L;
 
     /*DEBUG
-    geshocst(0,spr("ELWGE:cm %d",(SHORT)ptr->cybmine)); */
+    geshocst(0,spr("MBMGE:cm %d",(SHORT)ptr->cybmine)); */
 
     /* check for jammer */
     if (ptr->jammer > 0) {

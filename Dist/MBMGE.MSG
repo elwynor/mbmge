@@ -1,7 +1,7 @@
 Galactic Empire Standard Message File
 Version 3.4
 
-LEVEL3 {Elwynor Technologies: Galactic Empire}
+LEVEL3 {M.B. Murdock & Associates: Galactic Empire}
 
 Define the KEY the player must have to play GE.
 
@@ -14,7 +14,7 @@ specific GAMEOP's or players as needed.
 
 SYSKEY {SYSOP} S 15 Key required for sysop powers
 
-LEVEL4 {Elwynor Technologies: Galactic Empire}
+LEVEL4 {M.B. Murdock & Associates: Galactic Empire}
 
 Set this option on if you wish to enable the optional menu
 text page.
@@ -106,13 +106,13 @@ This option specifies the filename of the user database. It
 is provided to you in case you wish to store the datafiles
 in a seperate directory.
 
-GEUSER {ELWGEUSR.DAT} S 40 GE User Filename
+GEUSER {MBMGEUSR.DAT} S 40 GE User Filename
 
 This option specifies the filename of the Ship database. It
 is provided to you in case you wish to store the datafiles
 in a seperate directory.
 
-GESHIP {ELWGESHP.DAT} S 40 GE Ship Filename
+GESHIP {MBMGESHP.DAT} S 40 GE Ship Filename
 
 This option specifies if GE uses the GE Mail system or the
 MajorBBS mail system. 
@@ -123,20 +123,20 @@ This option specifies the filename of the Mail database. It
 is provided to you in case you wish to store the datafiles
 in a seperate directory.
 
-GEMAIL {ELWGEMAL.DAT} S 40 GE Mail Filename
+GEMAIL {MBMGEMAL.DAT} S 40 GE Mail Filename
 
 This option specifies the filename of the planet database. It
 is provided to you in case you wish to store the datafiles
 in a seperate directory.
 
-GEPLNT {ELWGEPLT.DAT} S 40 GE Planet Filename
+GEPLNT {MBMGEPLT.DAT} S 40 GE Planet Filename
 
 This option specifies the filename of the current active
 ship class table. Do not change this filename in the 
 middle of a contest. If you do change it you must reset
 the MBMGESHP.DAT and MBMGEUSR.DAT databases.
 
-GESHIPCL {ELWGESHP.MCV} S 28 GE Ship Class Message Filename
+GESHIPCL {MBMGESHP.MCV} S 28 GE Ship Class Message Filename
 
 This option controls if a player is allowed to transfer
 goods to a planet which they do not own. If YES a player
@@ -1844,13 +1844,13 @@ PLATTRT2 {Max percent of planets killed by attacker: 35 } N 5 1000
 
 
 
-LEVEL6 {Elwynor Technologies: Galactic Empire}
+LEVEL6 {M.B. Murdock & Associates: Galactic Empire}
 
 
 INTRO {[1;36m
 [33m                    Galactic Empire ([31m%s[33m) [36m
-      (C) Copyright 1992-94  M.B. Murdock & Associates
-   WG 3.2 / MBBS 10 version (C) 2021 Elwynor Technologies
+        (C) Copyright 2006-2026 Elwynor Technologies
+           Originally by M.B. Murdock & Associates
 } T Galactic Empire Text Message
 
 

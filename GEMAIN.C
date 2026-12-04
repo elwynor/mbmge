@@ -8,6 +8,7 @@
  *   Worldgroup 3.2 Conversion v3.3        R. Hadsall     04/03/2021         *
  *   Major BBS v10  Conversion v3.4        R. Hadsall     12/05/2025         *
  *   License change                        R. Hadsall     10/06/2026         *
+ *   Rename back to "MBM" ISV tag (MBMGE)  R. Hadsall     12/03/2026         *
  *                                                                           *
  * Copyright (C) 2006-2026 Rick Hadsall.  All Rights Reserved.               *
  *                                                                           *
@@ -46,11 +47,11 @@
 // LOCAL GLOBAL DEFS ****************************************************
 
 #define VERSION "3.4" // WG32/V10 conversion from 3.2e with some bug fixes -RH
-#define GEHELP  "ELWGEHLP.MCV"
-#define GEMSG   "ELWGE.MCV"
+#define GEHELP  "MBMGEHLP.MCV"
+#define GEMSG   "MBMGE.MCV"
 
 INT           gestt; // module state
-struct module elwge = {
+struct module mbmge = {
                     // module interface block
         "",         /*    description for main menu         */
         gelogon,    /*    user logon supplemental routine   */
@@ -64,14 +65,14 @@ struct module elwge = {
         clswar      /*    finish-up (sys shutdown) routine  */
 };
 
-DFAFILE *gebb1,   /* elwgeshp.dat */
-        *gebb2,   /* elwgeplt.dat */
-        *gebb4,   /* elwgemal.dat */
-        *gebb5;   /* elwgeusr.dat */
+DFAFILE *gebb1,   /* mbmgeshp.dat */
+        *gebb2,   /* mbmgeplt.dat */
+        *gebb4,   /* mbmgemal.dat */
+        *gebb5;   /* mbmgeusr.dat */
 
-HMCVFILE gemb,    /* elwge.msg    */
-         gehlpmb, /* elwgehlp.msg */
-         geshmb;  /* elwgeshp.msg */
+HMCVFILE gemb,    /* mbmge.msg    */
+         gehlpmb, /* mbmgehlp.msg */
+         geshmb;  /* mbmgeshp.msg */
 
 static CHAR *geuser, *geship, *geplnt, *gemail, *geshipcl;
 static CHAR *endmark;
@@ -202,10 +203,10 @@ SHORT playgame; // RH added to avoid catastro when something goes funky
  **/
 
 // System initialization routine (module hook)
-VOID EXPORT init__elwge(VOID)
+VOID EXPORT init__mbmge(VOID)
 {
-    stzcpy(elwge.descrp, gmdnam("ELWGE.MDF"), MNMSIZ);
-    gestt = register_module(&elwge);
+    stzcpy(mbmge.descrp, gmdnam("MBMGE.MDF"), MNMSIZ);
+    gestt = register_module(&mbmge);
     iniwara(); // full initialization routine
 
     return;
@@ -228,17 +229,17 @@ VOID FUNC iniwara(VOID)
 
     gemb = opnmsg(GEMSG);
 
-    shocst(spr("ELW Galactic Empire v%s", VERSION), "(C) Copyright 2026 Elwynor Technologies - www.elwynor.com");
+    shocst(spr("Galactic Empire v%s", VERSION), "(C) Copyright 2006-2026 Elwynor Technologies - www.elwynor.com");
 
     endmark = stgopt(ENDMARK);
     if (!sameas(endmark, "ENDMARK")) {
-        shocst("ELW GE - ELWGE.MCV Corrupted", "Game halted");
+        shocst("MBMGE - MBMGE.MCV Corrupted", "Game halted");
         playgame = 0;
         return;
     }
 
     logflag = ynopt(LOGFLG);
-    logthis("iniwara() called, loading options from ELWGEMSG");
+    logthis("iniwara() called, loading options from MBMGEMSG");
 
     geuser   = stgopt(GEUSER);
     geship   = stgopt(GESHIP);
@@ -271,9 +272,9 @@ VOID FUNC iniwara(VOID)
     profon = ynopt(PROFON);
 
     if (logflag)
-        geshocst(0, "ELWGE:Ext Trace Logging ON!");
+        geshocst(0, "MBMGE:Ext Trace Logging ON!");
 #ifdef FASTPLANET
-    geshocst(0, "ELWGE:FASTPLANET ON!");
+    geshocst(0, "MBMGE:FASTPLANET ON!");
 #endif
 
     hpfirdst = (SHORT)numopt(HPFIRDST, 1, 20);
@@ -391,15 +392,15 @@ VOID FUNC iniwara(VOID)
     n      = nterms * sizeof(LONG); // RH 4/6/2021
     opttbl = (LONG *)alczer(n);     // RH 4/6/2021
 
-    logthis("opening gebb1 (ELWGESHP)");
+    logthis("opening gebb1 (MBMGESHP)");
     gebb1 = dfaOpen(geship, sizeof(WARSHP), NULL);
 
     if (usegemsg) {
-        logthis("opening gebb4 (ELWGEMAL)");
+        logthis("opening gebb4 (MBMGEMAL)");
         gebb4 = dfaOpen(gemail, sizeof(GEMESSAGE), NULL);
     }
 
-    logthis("opening gebb2 (ELWGEPLNT)");
+    logthis("opening gebb2 (MBMGEPLNT)");
     // why would this be sizeof GALSECT -- GALSECT doesn't have
     // the userid, and these could get out of sync size
     // wise in the future - RH 4/2021
@@ -408,7 +409,7 @@ VOID FUNC iniwara(VOID)
     numrecs = dfaCountRec();
     numrecs += 25;
 
-    geshocst(1, spr("ELWGE:Numrecs (raw) originally %ld", numrecs));
+    geshocst(1, spr("MBMGE:Numrecs (raw) originally %ld", numrecs));
     numrecs = (numrecs / (LONG)plodds) * 4L;
 
     plantime = (SHORT)(plantock / numrecs);
@@ -420,10 +421,10 @@ VOID FUNC iniwara(VOID)
     plantime = 4;
 #endif
 
-    geshocst(1, spr("ELWGE:Numrecs calculated to be %ld", numrecs));
-    geshocst(1, spr("ELWGE:Plantime set to %d", plantime));
+    geshocst(1, spr("MBMGE:Numrecs calculated to be %ld", numrecs));
+    geshocst(1, spr("MBMGE:Plantime set to %d", plantime));
 
-    logthis("opening gebb5 (ELWGEUSR)");
+    logthis("opening gebb5 (MBMGEUSR)");
 
     gebb5 = dfaOpen(geuser, sizeof(WARUSR), NULL);
 
@@ -437,68 +438,68 @@ VOID FUNC iniwara(VOID)
     logthis("initializing warusr");
     warusr = (WARUSR *)alcblok(nships, sizeof(WARUSR)); // RH 4/4/21
 
-    geshocst(1, spr("ELWGE:INF:User Mem: %ld", nships * sizeof(WARUSR)));
+    geshocst(1, spr("MBMGE:INF:User Mem: %ld", nships * sizeof(WARUSR)));
 
     // allocate memory for ship data table
     logthis("initializing warshp");
     warshp = (WARSHP *)alcblok(nships, sizeof(WARSHP)); // RH 4/4/21
 
-    geshocst(1, spr("ELWGE:INF:Ship Mem: %ld", nships * sizeof(WARSHP)));
+    geshocst(1, spr("MBMGE:INF:Ship Mem: %ld", nships * sizeof(WARSHP)));
 
     // allocate memory for planet table
     logthis("initializing ptab");
     n    = (nships * sizeof(PLANETAB)) + 1;               // RH 4/6/2021
     ptab = (PLANETAB *)alcblok(nships, sizeof(PLANETAB)); // RH 4/6/21
 
-    geshocst(1, spr("ELWGE:INF:Planet Table Mem: %d", n));
+    geshocst(1, spr("MBMGE:INF:Planet Table Mem: %d", n));
 
     // allocate memory for a temporary item table
     logthis("initializing titems");
     n      = nships * sizeof(ITEM); // RH 4/6/2021
     titems = (ITEM *)alczer(n);     // RH 4/6/2021
 
-    geshocst(1, spr("ELWGE:INF:Temp Items Mem: %d", n));
+    geshocst(1, spr("MBMGE:INF:Temp Items Mem: %d", n));
 
     // allocate memory for a team table
     logthis("initializing teamtab");
     n       = MAXTEAMS * sizeof(TEAM); // RH 4/6/2021
     teamtab = (TEAM *)alczer(n);       // RH 4/6/2021
 
-    geshocst(1, spr("ELWGE:INF:Team Tab Mem: %d", n));
+    geshocst(1, spr("MBMGE:INF:Team Tab Mem: %d", n));
 
     // allocate memory for scan table
     logthis("initializing scantab");
     n       = nships * sizeof(SCANTAB);                    // RH 4/6/2021
     scantab = (SCANTAB *)alcblok(nships, sizeof(SCANTAB)); // RH 4/6/2021
 
-    geshocst(1, spr("ELWGE:INF:Scantab Mem: %d", n));
+    geshocst(1, spr("MBMGE:INF:Scantab Mem: %d", n));
 
     // allocate memory for S00 table
     logthis("initializing s00");
     n   = s00plnum * sizeof(S00); // RH 4/6/2021
     s00 = (S00 *)alczer(n);       // RH 4/6/2021
 
-    geshocst(1, spr("ELWGE:INF:S00 Mem: %d", n));
+    geshocst(1, spr("MBMGE:INF:S00 Mem: %d", n));
 
     // allocate memory for beacon table
     logthis("initializing beacon");
     n      = nships * sizeof(BEACONTAB); // RH 4/6/2021
     beacon = (BEACONTAB *)alczer(n);     // RH 4/6/2021
 
-    geshocst(1, spr("ELWGE:INF:Beacontab Mem: %d", n));
+    geshocst(1, spr("MBMGE:INF:Beacontab Mem: %d", n));
 
     // allocate memory for the mail message table
     logthis("initializing gemsg");
     gemsg = (GEMESSAGE *)alczer(sizeof(GEMESSAGE)); // RH 4/6/2021
 
-    geshocst(1, spr("ELWGE:INF:GEmsg Mem: %d", sizeof(GEMESSAGE)));
+    geshocst(1, spr("MBMGE:INF:GEmsg Mem: %d", sizeof(GEMESSAGE)));
 
     // allocate memory for mine table
     logthis("initializing mines");
     n     = nummines * sizeof(MINE); // RH 4/6/2021
     mines = (MINE *)alczer(n);       // RH 4/6/2021
 
-    geshocst(1, spr("ELWGE:INF:Mines Mem: %d", n));
+    geshocst(1, spr("MBMGE:INF:Mines Mem: %d", n));
 
     // allocate memory for garbage bucket
     logthis("initializing garbage bucket - gechrbuf");
@@ -543,14 +544,14 @@ VOID FUNC iniwara(VOID)
     n = (SXXEND - S01TYPE);
     i = n / NCL;
     if ((i * NCL) != n) {
-        shocst("ELWGE:ERR:Ship Class Tbl Corrupted", "Game halted.");
+        shocst("MBMGE:ERR:Ship Class Tbl Corrupted", "Game halted.");
         playgame = 0;
         return;
     }
     // this is how many inactive and active classes we have
     // since we only load active classes we must go figure
     // out how many that really is.
-    geshocst(1, spr("ELWGE:INF:Fnd %d class slots", i));
+    geshocst(1, spr("MBMGE:INF:Fnd %d class slots", i));
     tot_classes = (SHORT)i;
 
     n = 0;
@@ -566,14 +567,14 @@ VOID FUNC iniwara(VOID)
             ++n;
     }
 
-    geshocst(1, spr("ELWGE:INF:Fnd %d defined classes", n));
+    geshocst(1, spr("MBMGE:INF:Fnd %d defined classes", n));
 
     // allocate memory for ship class table
     logthis("initializing shipclass");
     n         = tot_classes * sizeof(SHIP); // RH 4/6/2021
     shipclass = (SHIP *)alczer(n);          // RH 4/6/2021
 
-    geshocst(1, spr("ELWGE:INF:Ship Class Mem: %d", n));
+    geshocst(1, spr("MBMGE:INF:Ship Class Mem: %d", n));
 
     // read in the ship classes
     i = 0;
@@ -632,7 +633,7 @@ VOID FUNC iniwara(VOID)
             shipclass[i].kill_func = droid_died;
             shipclass[i].won_func  = droid_won;
         }
-        geshocst(1, spr("ELWGE:INF:Init Class %s", shipclass[i].typename));
+        geshocst(1, spr("MBMGE:INF:Init Class %s", shipclass[i].typename));
 
         ++i; // index the next table entry
     }
@@ -645,14 +646,14 @@ VOID FUNC iniwara(VOID)
     // read in the neutral planets
     for (i = 0; i < s00plnum; ++i) {
         if ((S00P1RES + (i * NPL)) - (S00P1DEF + (i * NPL)) != (NPL - 1)) {
-            shocst(spr("ELWGE:ERR:Sect00 Table Error %d Msg # %d", i + 1, S00P1DEF + (i * NPL)),"Game halted");
+            shocst(spr("MBMGE:ERR:Sect00 Table Error %d Msg # %d", i + 1, S00P1DEF + (i * NPL)),"Game halted");
             playgame = 0;
             return;
         }
         classbase = (SHORT)(S00P1DEF + (i * NPL));
         n         = (INT)ynopt(classbase);
         if (!n) {
-            shocst(spr("ELWGE:ERR:Sect00 Table Error %d Msg # %d", i + 1, S00P1DEF + (i * NPL)), "Game halted");
+            shocst(spr("MBMGE:ERR:Sect00 Table Error %d Msg # %d", i + 1, S00P1DEF + (i * NPL)), "Game halted");
             playgame = 0;
             return;
         }
@@ -669,7 +670,7 @@ VOID FUNC iniwara(VOID)
         s00[i].env = (SHORT)numopt(++classbase, 0, 3);
         s00[i].res = (SHORT)numopt(++classbase, 0, 3);
 
-        geshocst(1, spr("ELWGE:INF:I/S00 %d %s", s00[i].type, s00[i].name));
+        geshocst(1, spr("MBMGE:INF:I/S00 %d %s", s00[i].type, s00[i].name));
     }
 
     // Load the team table from disk
@@ -754,7 +755,7 @@ VOID FUNC gedelete(CHAR *uid)
         return;
     }
 
-    geshocst(1, spr("ELWGE:User %s not in DB", uid));
+    geshocst(1, spr("MBMGE:User %s not in DB", uid));
     return;
 }
 
@@ -768,10 +769,10 @@ VOID FUNC gemidnight(VOID)
 
     setmbk(gemb);
 
-    geshocst(0, spr("ELWGE:INF:Begin Cleanup"));
+    geshocst(0, spr("MBMGE:INF:Begin Cleanup"));
 
     // clear out planet counter
-    geshocst(1, spr("ELWGE:INF:Cleanup Phase-1"));
+    geshocst(1, spr("MBMGE:INF:Cleanup Phase-1"));
     dfaSetBlk(gebb5);
     if (dfaQueryLO(0)) {
         do {
@@ -787,7 +788,7 @@ VOID FUNC gemidnight(VOID)
         } while (dfaQueryNX());
     }
 
-    geshocst(1, spr("ELWGE:INF:Cleanup Phase-2"));
+    geshocst(1, spr("MBMGE:INF:Cleanup Phase-2"));
 
     dfaSetBlk(gebb2);
 
@@ -836,14 +837,14 @@ VOID FUNC gemidnight(VOID)
     logthis(spr("Sent %d production reports", prodReports));
 
     sprintf(gechrbuf, "%ld", (dfaCountRec() / 2L));
-    geshocst(0, spr("ELWGE:INF:Plnt DB Size %sk", gechrbuf));
+    geshocst(0, spr("MBMGE:INF:Plnt DB Size %sk", gechrbuf));
 
     if (dfaCountRec() >= (ULONG)max_plrec)
-        geshocst(0, "ELWGE:INF:Max Sect Reached");
+        geshocst(0, "MBMGE:INF:Max Sect Reached");
 
     // purge mail older than 7 days
     if (usegemsg) {
-        geshocst(1, spr("ELWGE:INF:Cleanup Phase-3"));
+        geshocst(1, spr("MBMGE:INF:Cleanup Phase-3"));
         dfaSetBlk(gebb4);
 
         i = cofdat(today());
@@ -859,9 +860,9 @@ VOID FUNC gemidnight(VOID)
             } while (dfaQueryNX());
         }
     } else
-        geshocst(1, spr("ELWGE:INF:Skip Cleanup Phase-3"));
+        geshocst(1, spr("MBMGE:INF:Skip Cleanup Phase-3"));
 
-    geshocst(1, spr("ELWGE:INF:Cleanup Phase-4"));
+    geshocst(1, spr("MBMGE:INF:Cleanup Phase-4"));
     dfaSetBlk(gebb5);
 
     // zero out the team count and score
@@ -938,7 +939,7 @@ VOID FUNC gemidnight(VOID)
     for (i = 0; i < MAXTEAMS; ++i) {
         if (teamtab[i].teamcode > 0 && teamtab[i].teamcount == 0) {
             teamtab[i].teamcode = -1;
-            geshocst(0, spr("ELWGE:INF:Removed Team %s", teamtab[i].teamname));
+            geshocst(0, spr("MBMGE:INF:Removed Team %s", teamtab[i].teamname));
         }
     }
 
@@ -967,7 +968,7 @@ VOID FUNC gemidnight(VOID)
         } while (dfaQueryPR());
     }
 
-    geshocst(0, spr("ELWGE:INF:End Cleanup"));
+    geshocst(0, spr("MBMGE:INF:End Cleanup"));
     return;
 }
 
@@ -1165,7 +1166,7 @@ SHORT FUNC gepdb(SHORT func, CHAR *usrname, SHORT shipnum, WARSHP *geptr)
 
     case GEADD:
         if (!dfaInsertDup(geptr))
-            geshocst(0, spr("ELWGE:ERR:Ship ins Fail %s", usrname));
+            geshocst(0, spr("MBMGE:ERR:Ship ins Fail %s", usrname));
 
         break;
 
@@ -1174,7 +1175,7 @@ SHORT FUNC gepdb(SHORT func, CHAR *usrname, SHORT shipnum, WARSHP *geptr)
             dfaDelete();
             rtn = 1;
         } else {
-            geshocst(0, spr("ELWGE:ERR:Ship Del Fail %s", usrname));
+            geshocst(0, spr("MBMGE:ERR:Ship Del Fail %s", usrname));
         }
         break;
 
@@ -1183,7 +1184,7 @@ SHORT FUNC gepdb(SHORT func, CHAR *usrname, SHORT shipnum, WARSHP *geptr)
             dfaUpdate(geptr);
             rtn = 1;
         } else {
-            geshocst(0, spr("ELWGE:ERR:Ship Upd Fail %s", usrname));
+            geshocst(0, spr("MBMGE:ERR:Ship Upd Fail %s", usrname));
         }
         break;
 
@@ -1228,7 +1229,7 @@ SHORT FUNC geudb(SHORT func, CHAR *usrname, WARUSR *geptr)
     case GEADD:
 
         if (!dfaInsertDup(geptr))
-            geshocst(0, spr("ELWGE:ERR:User ins Fail %s", usrname));
+            geshocst(0, spr("MBMGE:ERR:User ins Fail %s", usrname));
 
         break;
 
@@ -1237,7 +1238,7 @@ SHORT FUNC geudb(SHORT func, CHAR *usrname, WARUSR *geptr)
             dfaDelete();
             rtn = 1;
         } else {
-            geshocst(0, spr("ELWGE:ERR:User Del Fail %s", usrname));
+            geshocst(0, spr("MBMGE:ERR:User Del Fail %s", usrname));
         }
         break;
 
@@ -1247,7 +1248,7 @@ SHORT FUNC geudb(SHORT func, CHAR *usrname, WARUSR *geptr)
             dfaUpdate(geptr);
             rtn = 1;
         } else {
-            geshocst(0, spr("ELWGE:ERR:User Upd Fail %s", usrname));
+            geshocst(0, spr("MBMGE:ERR:User Upd Fail %s", usrname));
         }
         break;
 
@@ -1255,7 +1256,7 @@ SHORT FUNC geudb(SHORT func, CHAR *usrname, WARUSR *geptr)
         if (dfaAcqEQ(geptr, usrname, 0)) {
             rtn = 1;
         } else {
-            geshocst(0, spr("ELWGE:ERR:User Get Fail %s", usrname));
+            geshocst(0, spr("MBMGE:ERR:User Get Fail %s", usrname));
         }
         break;
 
@@ -1289,7 +1290,7 @@ SHORT FUNC gesdb(SHORT func, PKEY *sect, GALSECT *geptr)
             dfaUpdate(geptr);
             rtn = 1;
         } else {
-            geshocst(0, spr("ELWGE:ERR:Plt Upd Fail x%d,y%d,p%d", sect->xsect,
+            geshocst(0, spr("MBMGE:ERR:Plt Upd Fail x%d,y%d,p%d", sect->xsect,
                             sect->ysect, sect->plnum));
         }
         break;
@@ -1300,11 +1301,11 @@ SHORT FUNC gesdb(SHORT func, PKEY *sect, GALSECT *geptr)
             logthis(spr("GE:DBG:Ins Sect %d %d %d", geptr->xsect, geptr->ysect, geptr->plnum));
 
             if (!dfaInsertDup(geptr))
-                geshocst(0, "ELWGE:ERR:Sect/plt ins Fail");
+                geshocst(0, "MBMGE:ERR:Sect/plt ins Fail");
 
             logthis("GE:DBG:Ins Sect suceeded");
         } else {
-            geshocst(1, "ELWGE:INF:Max Sect Reached");
+            geshocst(1, "MBMGE:INF:Max Sect Reached");
         }
         break;
 
@@ -1391,7 +1392,7 @@ VOID FUNC load_team_tab(VOID)
 
     logthis("Loading Team Table");
 
-    if ((mzfp = fopen("ELWGETEA.DAT", "r")) != NULL) {
+    if ((mzfp = fopen("MBMGETEA.DAT", "r")) != NULL) {
         i = 0;
         while (fgets(buffer, sizeof(buffer), mzfp) != NULL) {
             if (sameto("TEAM|", buffer) && buffer[80] == '|') {
@@ -1425,7 +1426,7 @@ VOID FUNC load_team_tab(VOID)
                 if (i >= MAXTEAMS)
                     break;
             } else {
-                geshocst(0, "ELWGE:ERR Bad Team Rcd - Ignored");
+                geshocst(0, "MBMGE:ERR Bad Team Rcd - Ignored");
             }
         }
         fclose(mzfp);
@@ -1437,7 +1438,7 @@ VOID FUNC update_team_tab(VOID)
     FILE *hdl;
     SHORT i;
 
-    hdl = fopen("ELWGETEA.DAT", "wt");
+    hdl = fopen("MBMGETEA.DAT", "wt");
 
     if (hdl != (FILE *)0) {
         for (i = 0; i < MAXTEAMS; ++i) {
@@ -1549,7 +1550,7 @@ VOID FUNC plarti(VOID)
 
             // no smaller than every 3 seconds
             if (ftocktime < 3.0) {
-                geshocst(1, "ELWGE:INF:plarti:recalb tic forced to 3");
+                geshocst(1, "MBMGE:INF:plarti:recalb tic forced to 3");
                 plantime = 3;
             } else
                 plantime = (SHORT)ftocktime;
@@ -1557,15 +1558,15 @@ VOID FUNC plarti(VOID)
             tocks = 0;
             fpos  = 0;
 
-            geshocst(1, spr("ELWGE:INF:plarti:recalib t=%d", plantime));
-            geshocst(1, spr("ELWGE:INF:plarti:pass took %d", minutes));
-            geshocst(1, spr("ELWGE:INF:plarti:# sectors %d", sectcnt));
-            geshocst(1, spr("ELWGE:INF:plarti:# wormholes %d", wormcnt));
-            geshocst(1, spr("ELWGE:INF:plarti:# plnts tot %d", plntcnt));
-            geshocst(1, spr("ELWGE:INF:plarti:# plnts pop %d", plntpop));
+            geshocst(1, spr("MBMGE:INF:plarti:recalib t=%d", plantime));
+            geshocst(1, spr("MBMGE:INF:plarti:pass took %d", minutes));
+            geshocst(1, spr("MBMGE:INF:plarti:# sectors %d", sectcnt));
+            geshocst(1, spr("MBMGE:INF:plarti:# wormholes %d", wormcnt));
+            geshocst(1, spr("MBMGE:INF:plarti:# plnts tot %d", plntcnt));
+            geshocst(1, spr("MBMGE:INF:plarti:# plnts pop %d", plntpop));
 
 #ifdef FASTPLANET
-            geshocst(1, "ELWGE:INF:FASTPLANET Override set to 5");
+            geshocst(1, "MBMGE:INF:FASTPLANET Override set to 5");
             plantime = 5;
 #endif
 
@@ -1674,7 +1675,7 @@ VOID FUNC warrti(VOID)
             cloakstat(wptr, zothusn);
 
             /*DEBUG
-                geshocst(0,spr("ELWGE:Chn %d checktm",zothusn));
+                geshocst(0,spr("MBMGE:Chn %d checktm",zothusn));
                 */
 
             checktm(wptr, zothusn); // check torps, missl, and decoys
@@ -2708,11 +2709,11 @@ VOID FUNC optdisp(VOID)
     static FILE *hdl = (FILE *)0;
 
     if (hdl == (FILE *)0) {
-        hdl = fopen("elwgemnu.txt", "rt");
+        hdl = fopen("mbmgemnu.txt", "rt");
         if (hdl == (FILE *)0)
-            geshocst(0, "ELWGE:ERR ELWGEMNU.TXT Open Failed");
+            geshocst(0, "MBMGE:ERR MBMGEMNU.TXT Open Failed");
         else
-            logthis("optdisp: elwgemnu.txt opened");
+            logthis("optdisp: mbmgemnu.txt opened");
     }
 
     if (hdl != (FILE *)0) {

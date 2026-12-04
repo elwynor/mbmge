@@ -1,4 +1,4 @@
-/*  Message-number definitions derived from "ELWGESHP.MSG"  */
+/*  Message-number definitions derived from "MBMGESHP.MSG"  */
 
 #define S01TYPE     1
 #define S01NAME     2

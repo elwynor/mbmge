@@ -8,6 +8,7 @@
  *   Worldgroup 3.2 Conversion v3.3        R. Hadsall     04/03/2021         *
  *   Major BBS v10  Conversion v3.4        R. Hadsall     12/05/2025         *
  *   License change                        R. Hadsall     10/06/2026         *
+ *   Rename back to "MBM" ISV tag (MBMGE)  R. Hadsall     12/03/2026         *
  *                                                                           *
  * Copyright (C) 2006-2026 Rick Hadsall.  All Rights Reserved.               *
  *                                                                           *

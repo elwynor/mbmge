@@ -1,7 +1,7 @@
 Galactic Empire Help Message Database
 Version 3.4
 
-LEVEL6 {Elwynor Technologies: Galactic Empire}
+LEVEL6 {M.B. Murdock & Associates: Galactic Empire}
 
 HLPINDEX {[0m[2J***
 [36mHelp is available on the following commands and topics:

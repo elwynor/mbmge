@@ -8,6 +8,7 @@
  *   Worldgroup 3.2 Conversion v3.3        R. Hadsall     04/03/2021         *
  *   Major BBS v10  Conversion v3.4        R. Hadsall     12/05/2025         *
  *   License change                        R. Hadsall     10/06/2026         *
+ *   Rename back to "MBM" ISV tag (MBMGE)  R. Hadsall     12/03/2026         *
  *                                                                           *
  * Copyright (C) 2006-2026 Rick Hadsall.  All Rights Reserved.               *
  *                                                                           *
@@ -26,9 +27,9 @@
 #include "gcomm.h"
 #include "majorbbs.h"
 #include "gme.h"
-#include "elwge.h"
-#include "elwgehlp.h"
-#include "elwgeshp.h"
+#include "mbmge.h"
+#include "mbmgehlp.h"
+#include "mbmgeshp.h"
 
 #ifndef TRUE
 #define TRUE 1
@@ -233,7 +234,7 @@ TORPEDO
     USHORT distance; // 002-003
 }; // size: 4 (1 packed byte)
 
-// ELWGEUSR.DAT
+// MBMGEUSR.DAT
 #define WARUSR struct warusr
 WARUSR
 {                            /* user data blocks                          */
@@ -254,7 +255,7 @@ WARUSR
     CHAR   filler[256 - 98];                                                 // 098-255
 }; // size 256, 98 before filler
 
-// ELWGESHP.DAT
+// MBMGESHP.DAT
 #define WARSHP struct warshp
 WARSHP
 {                             /* ship data blocks                          */
@@ -358,7 +359,7 @@ GALSECT
     CHAR filler[512 - 232];     /* fill to 512 for some reason               */ // 232-511
 }; // size 512, 232 before filler
 
-// ELWGEPLT.DAT
+// MBMGEPLT.DAT
 #define GALPLNT struct _galplnt
 // even though v3.2 opened the planet data file with galsect's struct, this is
 // the right file. the first 4 fields are the same for key0/2, key1 at 25 is
@@ -628,7 +629,7 @@ BEACONTAB
     // pack 3
 }; // 96, 3 packed bytes
 
-// ELWGEMAL.DAT
+// MBMGEMAL.DAT
 #define GEMESSAGE struct _gemessage
 GEMESSAGE
 {
